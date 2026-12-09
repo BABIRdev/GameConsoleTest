@@ -79,67 +79,109 @@ namespace DungeonKKK
                         break;
                 }
             } // вызывается каждый FPS в Awake
-
-
-            // Классы *******************************************************************************
-            void ClearDynamicObject(string sprite, int posX, int posY)
+            // SCENES MANAGER   -----------------------------------------------
+            // Наши сцены, на которых мы создаем объекты
+            void SceneGame()
             {
+                Console.SetCursorPosition(50, 0);
+                Console.WriteLine("ESC - выход в меню");
 
-                //Вокруг объекта и в нем
+                Box(10, 3);
+                Box(10, 15);
+                Box(50, 3);
+                Box(50, 15);
 
-                string[,] erasier = new string[3, sprite.Length];
-
-                for (int i = 0; i < erasier.GetLength(0); i++)
-                {
-                    for (int j = 0; j < erasier.GetLength(1); j++)
-                    {
-                        erasier[i, j] = " ";
-                        Console.SetCursorPosition(posX + i, posY + j);
-                        Console.Write($"{erasier[i, j],3}");
-
-                    }
-
-                    Console.WriteLine();
-                }
-                for (int i = 0; i < erasier.GetLength(0); i++)
-                {
-                    for (int j = 0; j < erasier.GetLength(1); j++)
-                    {
-                        Console.SetCursorPosition(posX + i, posY + j);
-                        Console.Write($"{erasier[i, j],3}");
-                    }
-
-                    Console.WriteLine();
-                }
-
+                
 
             }
-            string GetPlayerSprite()
+            void sceneMenu()
             {
-                string sprite = "(>'-')>";
-
-                return sprite;
+                string word = "нажми - Enter, чтобы начать";
+                printWords(word, 50);
             }
-            // Наши игровые объекты *******************************************************************
 
-            string Player(int posX,int posY)
+            void Loading(int index)
             {
-                string sprite = "(>'-')>";
+                Console.Clear();
+                string word = "Загрузка............";
+                printWords(word, 50);
+                Console.SetCursorPosition(0, 10);
+                Console.Clear();
+                sceneIndex = index;
+            } // Вызываем когда хотим перейти к другой сцене
+
+          
+            // Наши игровые объекты ***************************************************************************************************************************
+            char[,] Box(int x, int y)
+            {
+                char[,] grid =
+                {
+                    { '#', '#', '#', '#', '#' },
+                    { '#', '#', '#', '#', '#' },
+                    { '#', '#', '#', '#', '#' },
+                    { '#', '#', '#', '#', '#' },
+                    { '#', '#', '#', '#', '#' },
+                    { '#', '#', '#', '#', '#' },
+                    { '#', '#', '#', '#', '#' }
+                };
+
+
+                for (int i = 0; i < grid.GetLength(0); i++)
+                {
+
+                    Console.SetCursorPosition(x, i + y);
+                    for (int j = 0; j < grid.GetLength(1); j++)
+                    {
+                        Console.Write($"{grid[i, j],3}");
+                    }
+                }
+                // Collision
+                if (
+                    (_player_pos_x + 7 >= x) && (x - 7 < x + grid.GetLength(0) + 3)
+                    &&
+                    (_player_pos_y >= y && _player_pos_y < y + grid.GetLength(1) + 3)
+                   )
+                {
+                    Console.ForegroundColor = ConsoleColor.Green;
+                }
+                else
+                {
+                    Console.ResetColor();
+                }
+                return grid;
+            }
+            void Player(int posX,int posY)
+            {
+                string sprite = "(*)";
                 Console.SetCursorPosition(posX, posY);
                 Console.WriteLine(sprite);
 
-                Weapon_Sword(posX+ sprite.Length-1, posY);
-                Weapon_Sword(posX+ sprite.Length-1, posY-1);
-                return sprite;
+                Weapon_Sword(posX + sprite.Length, posY); 
             }
             
 
             void Weapon_Sword(int posX, int posY)
             {
-                string sprite = " /";
-                Console.SetCursorPosition(posX, posY);
-                Console.WriteLine(sprite);
+                char[,] sword =
+                {
+                    { '/' },
+                    { '/' }, 
+                };
+
+                for (int i = 0; i < sword.GetLength(0); i++)
+                {
+                    Console.SetCursorPosition(posX, posY);
+                    for (int j = 0; j < sword.GetLength(1); j++)
+                    {
+                        Console.Write($"{sword[i, j]}");
+                    }
+
+                    Console.WriteLine();
+                }
+                
             }
+
+
             void printWords(string word, int time)
             {
 
@@ -158,65 +200,41 @@ namespace DungeonKKK
 
             } // печатает различные слова по центру с задержкой
 
-            // SCENES MANAGER   -----------------------------------------------
-            // Наши сцены, на которых мы создаем объекты
-            void SceneGame() 
+            // Классы **************************************************************************************************************************************************
+            void ClearDynamicObject(string sprite, int posX, int posY)
             {
-                Console.SetCursorPosition(50, 0);
-                Console.WriteLine("ESC - выход в меню");
 
-                char[,] grid =
+                //Вокруг объекта и в нем
+
+                string[,] erasier = new string[3, sprite.Length + 2];
+
+
+
+                for (int i = 0; i < erasier.GetLength(0); i++)
                 {
-                    { '#', '#', '#', '#', '#' },
-                    { '#', '#', '#', '#', '#' },
-                    { '#', '#', '#', '#', '#' },
-                    { '#', '#', '#', '#', '#' },
-                    { '#', '#', '#', '#', '#' },
-                    { '#', '#', '#', '#', '#' },
-                    { '#', '#', '#', '#', '#' }
-                };
-
-                
-                for (int i = 0; i < grid.GetLength(0); i++)
-                {
-
-                    Console.SetCursorPosition(_box_pos_x, i + _box_pos_y);
-                    for (int j = 0; j < grid.GetLength(1); j++)
+                    Console.SetCursorPosition(posX - 1, posY - 1 + i);
+                    for (int j = 0; j < erasier.GetLength(1); j++)
                     {
-                        Console.Write($"{grid[i, j],3}");
+                        erasier[i, j] = " ";
+
+                        Console.Write($"{erasier[i, j]}");
+
                     }
-                }
-                if(
-                    (_player_pos_x+7 >= _box_pos_x ) && (_player_pos_x-7 < _box_pos_x + grid.GetLength(0)+ 3)
-                    && 
-                    (_player_pos_y >= _box_pos_y && _player_pos_y < _box_pos_y+grid.GetLength(1)+ 3)
-                   )
-                {
-                    Console.ForegroundColor = ConsoleColor.Green;
-                }
-                else
-                {
-                    Console.ResetColor();
+
+                    Console.WriteLine();
                 }
 
+
+
             }
-            void sceneMenu()
+            string GetPlayerSprite()
             {
-                string word = "нажми - Enter, чтобы начать";
-                printWords(word, 50);
+                string sprite = "(*)";
+
+                return sprite;
             }
 
-            void Loading(int index)
-            {
-                Console.Clear();
-                string word = "Загрузка............";
-                printWords(word, 50);
-                Console.SetCursorPosition(0,10);
-                Console.WriteLine("Enter - продолжить");
-                sceneIndex = index;
-            } // Вызываем когда хотим перейти к другой сцене
-           
-            //Все вводы с клавиатуры *****************************
+            //Все вводы с клавиатуры *********************************************************************************************************************************
             void Inputs() // выбираем какие инпуты запускаем на разных сценах
             {
                 if (Console.KeyAvailable)
