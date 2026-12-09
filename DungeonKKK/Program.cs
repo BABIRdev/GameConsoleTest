@@ -283,12 +283,12 @@ namespace DungeonKKK
                     case ConsoleKey.DownArrow:
                         break;
                     case ConsoleKey.A:
-                        _player_pos_x -= 1;
+                        _player_pos_x -= 5;
                         break;
                     case ConsoleKey.LeftArrow:
                         break;
                     case ConsoleKey.D:
-                        _player_pos_x += 1;
+                        _player_pos_x += 5;
                         break;
                     case ConsoleKey.RightArrow:
                         break;
